@@ -69,7 +69,7 @@ def verify_draft(payload: VerifyRequest):
     }
 
 
-@app.post("/ask")
+@app.post("/api/ask")
 def ask_vedacite(payload: AskRequest):
     t0 = time.perf_counter()
 
