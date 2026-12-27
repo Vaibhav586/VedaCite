@@ -4,9 +4,9 @@ from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from backend.app.retriever import HybridRetriever
-from backend.app.verifier import EntityAwareVerifier
-from backend.app.generator import GroundedGenerator
+from app.retriever import HybridRetriever
+from app.verifier import EntityAwareVerifier
+from app.generator import GroundedGenerator
 
 app = FastAPI(title="VedaCite — Verified Clinical RAG")
 
