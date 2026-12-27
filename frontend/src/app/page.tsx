@@ -80,7 +80,7 @@ export default function Home() {
     setShowDraft(false);
 
     try {
-      const res = await fetch("http://127.0.0.1:8000/ask", {
+      const res = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ query: q, top_k: 3, mode }),
@@ -90,7 +90,7 @@ export default function Home() {
       setData(json);
     } catch (err: any) {
       setError(
-        err.message || "Could not reach backend at http://127.0.0.1:8000"
+        err.message || "Could not reach backend API at /api/ask"
       );
     } finally {
       setLoading(false);
@@ -344,11 +344,42 @@ export default function Home() {
                     <div
                       key={i}
                       onClick={() => handleSelectClaim(item.matched_source)}
-                      className={`group cursor-pointer rounded-2xl border bg-white p-4 shadow-sm transition ${ isSelected ? "border-emerald-600 ring-1 ring-emerald-600" : "border-slate-200 hover:border-slate-400 hover:shadow" }`} > <div className="flex items-start justify-between gap-4"> <p className="text-sm font-medium leading-snug text-slate-900"> {item.claim} </p> {statusBadge(item.status)} </div>  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500"> <span>{item.reason}</span> {item.matched_source && ( <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700 group-hover:bg-slate-200/70"> <FileText className="h-3 w-3" /> {item.matched_source} </span> )} </div>  {/* Stacked NLI Probability Bar */} <div className="mt-3.5"> <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-100"> <div style={{ width: `${entPct}%` }}
+                      className={`group cursor-pointer rounded-2xl border bg-white p-4 shadow-sm transition ${
+                        isSelected
+                          ? "border-emerald-600 ring-1 ring-emerald-600"
+                          : "border-slate-200 hover:border-slate-400 hover:shadow"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-4">
+                        <p className="text-sm font-medium leading-snug text-slate-900">
+                          {item.claim}
+                        </p>
+                        {statusBadge(item.status)}
+                      </div>
+
+                      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                        <span>{item.reason}</span>
+                        {item.matched_source && (
+                          <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700 group-hover:bg-slate-200/70">
+                            <FileText className="h-3 w-3" />
+                            {item.matched_source}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Stacked NLI Probability Bar */}
+                      <div className="mt-3.5">
+                        <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                          <div
+                            style={{ width: `${entPct}%` }}
                             className="bg-emerald-500 transition-all duration-300"
                           />
                           <div
-                            style={{ width: `${neuPct}\%` }} className="bg-slate-300 transition-all duration-300" /> <div style={{ width: `${conPct}%` }}
+                            style={{ width: `${neuPct}%` }}
+                            className="bg-slate-300 transition-all duration-300"
+                          />
+                          <div
+                            style={{ width: `${conPct}%` }}
                             className="bg-rose-500 transition-all duration-300"
                           />
                         </div>
